@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>母亲节快乐 - 李小华</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(170deg, #ff9a9e 0%, #fad0c4 40%, #fef3e2 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+  max-width: 420px;
+  width: 100%;
+  padding: 24px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.header-decoration {
+  font-size: 56px;
+  margin-bottom: 8px;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.title {
+  font-size: 36px;
+  color: #8b2e4d;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-shadow: 0 2px 8px rgba(210, 70, 106, 0.2);
+}
+.date {
+  font-size: 15px;
+  color: #b85c7a;
+  margin-top: 6px;
+}
+.dedication {
+  font-size: 18px;
+  color: #6b2a3e;
+  margin-top: 10px;
+  font-weight: 500;
+}
+.dedication strong {
+  color: #c44569;
+  font-size: 20px;
+}
+.hint {
+  font-size: 13px;
+  color: #c48a9b;
+  margin-top: 16px;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Progress */
+.progress-bar {
+  width: 100%;
+  text-align: center;
+  margin: 16px 0 20px;
+}
+.progress-text {
+  display: inline-block;
+  background: rgba(255,255,255,0.7);
+  border-radius: 20px;
+  padding: 6px 20px;
+  font-size: 14px;
+  color: #8b2e4d;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+/* Cards */
+.cards-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-wrapper {
+  perspective: 800px;
+  height: 160px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  box-shadow: 0 4px 16px rgba(180, 80, 100, 0.15);
+}
+
+.card-front {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255,255,255,0.9);
+  z-index: 1;
+}
+.card-emoji {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+.card-hint {
+  font-size: 18px;
+  color: #6b2a3e;
+  font-weight: 600;
+}
+
+.card-back {
+  background: linear-gradient(135deg, #fff5f7 0%, #fff 100%);
+  border: 2px solid #f0c4d0;
+  transform: rotateY(180deg);
+  text-align: left;
+  justify-content: flex-start;
+  gap: 6px;
+  overflow-y: auto;
+}
+.card-back p {
+  font-size: 15px;
+  color: #5a2d3e;
+  line-height: 1.7;
+}
+.card-back p:first-child {
+  font-weight: 700;
+  font-size: 16px;
+  color: #8b2e4d;
+}
+
+/* Finale */
+.finale {
+  display: none;
+  width: 100%;
+  margin-top: 32px;
+  text-align: center;
+  animation: fadeInUp 0.8s ease-out;
+}
+.finale.visible {
+  display: block;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.finale-content {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 32px 24px;
+  border: 2px solid rgba(255,255,255,0.9);
+  box-shadow: 0 8px 32px rgba(180, 80, 100, 0.2);
+}
+.finale-emoji {
+  font-size: 64px;
+  margin-bottom: 12px;
+  animation: float 2s ease-in-out infinite;
+}
+.finale-content h2 {
+  font-size: 26px;
+  color: #8b2e4d;
+  margin-bottom: 12px;
+}
+.finale-content p {
+  font-size: 17px;
+  color: #5a2d3e;
+  line-height: 2;
+}
+.finale-heart {
+  font-size: 22px !important;
+  font-weight: 700;
+  color: #c44569 !important;
+  margin-top: 8px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Petal particles */
+.petal-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  font-size: 24px;
+  animation: petalFall linear forwards;
+  pointer-events: none;
+}
+@keyframes petalFall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(105vh) rotate(540deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* Celebration petal rain */
+.petal.celebration {
+  font-size: 28px;
+  animation: petalFallCelebration linear forwards;
+}
+@keyframes petalFallCelebration {
+  0% {
+    transform: translateY(-60px) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg) scale(0.3);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="header">
+    <div class="header-decoration">🌸</div>
+    <h1 class="title">母亲节快乐</h1>
+    <p class="date">2026年5月10日</p>
+    <p class="dedication">致亲爱的妈妈 <strong>李小华</strong></p>
+    <p class="hint">👇 点击每张卡片翻开祝福</p>
+  </header>
+
+  <div class="progress-bar">
+    <span class="progress-text" id="progress">已翻开 0/3</span>
+  </div>
+
+  <div class="cards-stack" id="cardsStack">
+
+    <div class="card-wrapper" data-index="0">
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-front">
+          <span class="card-emoji">🌸</span>
+          <span class="card-hint">亲爱的妈妈李小华</span>
+        </div>
+        <div class="card-back">
+          <p>亲爱的妈妈李小华：</p>
+          <p>今天是母亲节，我想对您说——您是世界上最好的妈妈。感谢您这么多年无微不至的关怀和付出，您辛苦了！</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-wrapper" data-index="1">
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-front">
+          <span class="card-emoji">🌹</span>
+          <span class="card-hint">感谢您的养育之恩</span>
+        </div>
+        <div class="card-back">
+          <p>感谢您的养育之恩：</p>
+          <p>从牙牙学语到长大成人，每一步都离不开您的陪伴与教导。您的爱如春风化雨，滋润着我成长的每一天。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-wrapper" data-index="2">
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-front">
+          <span class="card-emoji">🌺</span>
+          <span class="card-hint">祝您身体健康</span>
+        </div>
+        <div class="card-back">
+          <p>祝您身体健康：</p>
+          <p>愿您每天都开开心心，身体健健康康。您的健康就是我最大的心愿。记得多休息，别太操劳！</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="finale" id="finale">
+    <div class="finale-content">
+      <div class="finale-emoji">💐</div>
+      <h2>妈妈，母亲节快乐！</h2>
+      <p>祝李小华妈妈身体健康、笑口常开</p>
+      <p>您永远是我心中最美的花 🌸</p>
+      <p class="finale-heart">❤️ 永远爱您 ❤️</p>
+    </div>
+  </div>
+</div>
+
+<div class="petal-container" id="petalContainer"></div>
+
+<script>
+const TOTAL_CARDS = 3;
+const FLOWERS = ['🌸', '🌹', '🌺'];
+let flippedCount = 0;
+const flippedCards = [false, false, false];
+
+function flipCard(cardEl) {
+  const wrapper = cardEl.parentElement;
+  const index = parseInt(wrapper.dataset.index);
+
+  if (flippedCards[index]) return;
+
+  cardEl.classList.add('flipped');
+  flippedCards[index] = true;
+  flippedCount++;
+
+  spawnPetals(cardEl, FLOWERS[index]);
+  updateProgress();
+
+  if (flippedCount === TOTAL_CARDS) {
+    setTimeout(triggerFinale, 800);
+  }
+}
+
+function spawnPetals(cardEl, emoji) {
+  const rect = cardEl.getBoundingClientRect();
+  const container = document.getElementById('petalContainer');
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  for (let i = 0; i < 10; i++) {
+    const petal = document.createElement('span');
+    petal.className = 'petal';
+    petal.textContent = emoji;
+    petal.style.left = (centerX + (Math.random() - 0.5) * rect.width) + 'px';
+    petal.style.top = (centerY + (Math.random() - 0.5) * 20) + 'px';
+    petal.style.animationDuration = (2 + Math.random() * 2) + 's';
+    petal.style.animationDelay = Math.random() * 0.3 + 's';
+    petal.style.fontSize = (18 + Math.random() * 16) + 'px';
+    container.appendChild(petal);
+
+    petal.addEventListener('animationend', () => petal.remove());
+  }
+}
+
+function updateProgress() {
+  document.getElementById('progress').textContent = '已翻开 ' + flippedCount + '/3';
+}
+
+function triggerFinale() {
+  document.getElementById('finale').classList.add('visible');
+  document.getElementById('finale').scrollIntoView({ behavior: 'smooth' });
+
+  const container = document.getElementById('petalContainer');
+  const mixedFlowers = ['🌸', '🌹', '🌺', '🌷', '💮', '🏵️', '💐', '❤️'];
+
+  for (let i = 0; i < 40; i++) {
+    const petal = document.createElement('span');
+    petal.className = 'petal celebration';
+    petal.textContent = mixedFlowers[Math.floor(Math.random() * mixedFlowers.length)];
+    petal.style.left = Math.random() * window.innerWidth + 'px';
+    petal.style.top = -(Math.random() * 100) + 'px';
+    petal.style.animationDuration = (3 + Math.random() * 3) + 's';
+    petal.style.animationDelay = Math.random() * 1.5 + 's';
+    petal.style.fontSize = (20 + Math.random() * 24) + 'px';
+    container.appendChild(petal);
+
+    petal.addEventListener('animationend', () => petal.remove());
+  }
+
+  // Clean up progress hint
+  document.querySelector('.hint').style.display = 'none';
+  document.getElementById('progress').textContent = '🎉 全部已翻开！';
+}
+</script>
+
+</body>
+</html>
